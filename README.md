@@ -1,32 +1,30 @@
-# React + TypeScript + Vite
+# Treasury Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A lightweight corporate treasury dashboard for monitoring SWIFT/ACH wire transfers, multi-currency liquidity, and global bank account reconciliations.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Wire Transfers Overview (`/`):** Real-time KPI summary cards (Total Liquidity in USD, Pending Wires, Failed/Flagged Compliance) and an interactive data grid with status filtering, search, exact decimal sorting, pagination, and wire approval workflow.
+- **Global Bank Accounts (`/accounts`):** Multi-currency account directory with local balances, USD equivalents (using explicitly labeled mock FX rates), and reconciliation status tracking.
+- **Theme Support:** Light/Dark mode persisted via Zustand and CSS custom properties.
 
-## React Compiler
+## Architecture & Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 19 + React Compiler** (`reactCompilerPreset`) + strict **TypeScript**
+- **Vite+ (`vp`)** unified toolchain (dev server, Rolldown build, Oxlint/Oxfmt, Vitest)
+- **TanStack Router** — file-based routing with automatic per-route code splitting
+- **TanStack Query** — server-state caching, loading/error states, and mutation invalidation
+- **TanStack Table v9** — tree-shakeable features (`rowSortingFeature`, `rowPaginationFeature`) and typed column helpers
+- **Zustand** — strictly scoped to global UI state (theme preference)
+- **decimal.js + `Intl.NumberFormat`** — exact decimal arithmetic for multi-currency totals and per-currency formatting (e.g., 0 decimals for JPY)
+- **CSS Modules + CSS Variables** — zero UI-library overhead, consistent design tokens
 
-## Expanding the Oxlint configuration
+## Local Development
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+vp install
+vp dev          # start dev server
+vp test         # run Vitest suite
+vp check        # type-check + lint + format
+pnpm run build  # tsc -b + production build
 ```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
