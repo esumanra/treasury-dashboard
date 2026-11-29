@@ -1,7 +1,8 @@
 import { fileURLToPath, URL } from "node:url";
 import { defineConfig, lazyPlugins } from "vite-plus";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
-import react from "@vitejs/plugin-react";
+import babel from "@rolldown/plugin-babel";
+import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -39,6 +40,7 @@ export default defineConfig({
   plugins: lazyPlugins(() => [
     tanstackRouter({ target: "react", autoCodeSplitting: true }),
     react(),
+    babel({ presets: [reactCompilerPreset()] }),
   ]),
   resolve: {
     alias: {

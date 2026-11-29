@@ -1,19 +1,47 @@
 :root {
   --bg: #f7f8fa;
   --surface: #ffffff;
+  --surface-hover: #f2f4f8;
   --text: #14171f;
   --muted: #5b6475;
   --border: #e2e5eb;
   --accent: #1f4fd8;
+  --accent-hover: #1940b2;
+  --danger: #dc2626;
+
+  --badge-green-bg: #dcfce7;
+  --badge-green-text: #166534;
+  --badge-blue-bg: #dbeafe;
+  --badge-blue-text: #1e40af;
+  --badge-amber-bg: #fef3c7;
+  --badge-amber-text: #92400e;
+  --badge-red-bg: #fee2e2;
+  --badge-red-text: #991b1b;
+  --badge-orange-bg: #ffedd5;
+  --badge-orange-text: #9a3412;
 }
 
 [data-theme="dark"] {
   --bg: #0f1218;
   --surface: #171b24;
+  --surface-hover: #1f2533;
   --text: #e8ebf2;
   --muted: #9aa3b5;
   --border: #272d3a;
   --accent: #6c93ff;
+  --accent-hover: #8aa8ff;
+  --danger: #f87171;
+
+  --badge-green-bg: #143624;
+  --badge-green-text: #86efac;
+  --badge-blue-bg: #172a4f;
+  --badge-blue-text: #93c5fd;
+  --badge-amber-bg: #3b2a10;
+  --badge-amber-text: #fcd34d;
+  --badge-red-bg: #3f181c;
+  --badge-red-text: #fca5a5;
+  --badge-orange-bg: #3e2212;
+  --badge-orange-text: #fdba74;
 }
 
 *,
